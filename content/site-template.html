@@ -1882,6 +1882,138 @@ section {
   box-shadow: 0 8px 24px rgba(245,124,0,0.4);
 }
 
+/* ─── SAHAYTA (BLOOD HELP REQUEST) ─── */
+.sahayta-section {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F5 100%);
+}
+
+.sahayta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.sahayta-cta {
+  background: white;
+  border-radius: 24px;
+  padding: 44px 40px;
+  box-shadow: var(--shadow-hover);
+  text-align: center;
+  border-top: 5px solid #C62828;
+}
+
+.sahayta-cta-icon {
+  width: 76px; height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(198,40,40,0.1);
+  color: #C62828;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sahayta-cta-icon .material-symbols-outlined { font-size: 40px; }
+
+.sahayta-cta h3 {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.sahayta-cta p {
+  color: var(--text-light);
+  line-height: 1.7;
+  margin: 0 auto 26px;
+  max-width: 380px;
+}
+
+.btn-sahayta-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 34px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #E53935, #B71C1C);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(198,40,40,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-sahayta-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(198,40,40,0.42);
+}
+
+.sahayta-cta-hint {
+  display: block;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--text-light);
+}
+
+.sahayta-info p {
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.sahayta-info .section-label { color: #C62828; }
+.sahayta-info .divider { background: linear-gradient(90deg, #C62828, #EF5350); }
+
+.sahayta-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sahayta-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sahayta-step-icon {
+  width: 36px; height: 36px;
+  background: rgba(198,40,40,0.1);
+  color: #C62828;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sahayta-step p {
+  font-size: 14px;
+  margin: 0;
+  padding-top: 8px;
+}
+
+.sahayta-note {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-left: 4px solid #C62828;
+  background: rgba(198,40,40,0.06);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+
+
+
+
+
+@media (max-width: 768px) {
+  .sahayta-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
 /* ─── DONATION ─── */
 .donation-section {
   background: linear-gradient(135deg, #FFF8E7, #FFF3D0, #FFFFFF);
@@ -2915,6 +3047,7 @@ footer {
       <li><a href="#video">व्हिडिओ</a></li>
       <li><a href="#karyakarte">कार्यकर्ते</a></li>
       <li><a href="#volunteer">स्वयंसेवक</a></li>
+      <li><a href="#sahayta">सहाय्य</a></li>
       <li><a href="#contact">संपर्क</a></li>
     </ul>
     <div class="nav-actions">
@@ -2946,6 +3079,7 @@ footer {
     <a href="#video" onclick="closeMenu()">व्हिडिओ</a>
     <a href="#karyakarte" onclick="closeMenu()">आमचे कार्यकर्ते</a>
     <a href="#volunteer" onclick="closeMenu()">स्वयंसेवक</a>
+    <a href="#sahayta" onclick="closeMenu()">सहाय्य (रक्त)</a>
     <a href="#contact" onclick="closeMenu()">संपर्क</a>
   </div>
 </nav>
@@ -3366,6 +3500,42 @@ footer {
   </div>
 </section>
 
+<!-- SAHAYTA (BLOOD HELP REQUEST) -->
+<section class="sahayta-section" id="sahayta">
+  <div class="section-inner">
+    <div class="sahayta-grid">
+      <div class="sahayta-info fade-in">
+        <div class="section-label">सहाय्य</div>
+        <div class="divider"></div>
+        <h2 class="section-title">रक्ताची गरज आहे? आम्हाला कळवा</h2>
+        <p>आपल्या किंवा आपल्या प्रियजनांसाठी तातडीने रक्ताची गरज असल्यास रक्त सहाय्य अर्ज भरा. आपुलकीचे स्वयंसेवक आणि रक्तदाते आपल्याला मदत करण्यासाठी लगेच संपर्क साधतील.</p>
+        <div class="sahayta-steps">
+          <div class="sahayta-step">
+            <div class="sahayta-step-icon"><span class="material-symbols-outlined">edit_note</span></div>
+            <p>"रक्तासाठी अर्ज करा" वर क्लिक करून अर्ज भरा</p>
+          </div>
+          <div class="sahayta-step">
+            <div class="sahayta-step-icon"><span class="material-symbols-outlined">send</span></div>
+            <p>अर्ज आमच्या टीमला WhatsApp वर पोहोचेल — तिथेच कागदपत्रांचे फोटो पाठवा</p>
+          </div>
+          <div class="sahayta-step">
+            <div class="sahayta-step-icon"><span class="material-symbols-outlined">bloodtype</span></div>
+            <p>आम्ही जवळच्या रक्तदात्यांशी संपर्क साधून मदत करू</p>
+          </div>
+        </div>
+        <div class="sahayta-note">आपत्कालीन परिस्थितीत कृपया जवळच्या रुग्णालयाशी / रक्तपेढीशी देखील त्वरित संपर्क साधा.</div>
+      </div>
+      <div class="sahayta-cta fade-in">
+        <div class="sahayta-cta-icon"><span class="material-symbols-outlined">bloodtype</span></div>
+        <h3>रक्त सहाय्य अर्ज</h3>
+        <p>रुग्णाची माहिती, हॉस्पिटलची माहिती व आपली संपर्क माहिती भरून अर्ज करा. आमची टीम लगेच संपर्क साधेल.</p>
+        <a href="/blood-request" class="btn-sahayta-cta"><span class="material-symbols-outlined">water_drop</span>रक्तासाठी अर्ज करा</a>
+        <span class="sahayta-cta-hint">अर्ज भरण्यास साधारण २–३ मिनिटे लागतात</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- DONATION -->
 <section class="donation-section" id="donate" style="display:none;">
   <div class="section-inner">
@@ -3542,6 +3712,7 @@ footer {
         <li><a href="#achievements">गौरव</a></li>
         <li><a href="#gallery">गॅलरी</a></li>
         <li><a href="#volunteer">स्वयंसेवक</a></li>
+        <li><a href="#sahayta">सहाय्य</a></li>
         <!-- <li><a href="#donate">देणगी</a></li> -->
       </ul>
     </div>
@@ -3753,6 +3924,19 @@ function selectTier(el) {
 }
 
 // ─── FORM SUBMISSIONS ───
+// Saves a copy of the submission to the trust's Google Sheet (via /api/submit).
+// keepalive lets the request finish even though we navigate to WhatsApp right after.
+function saveToSheet(type, data) {
+  try {
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, data }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 function submitVolunteer() {
   const name = (document.getElementById('volName') ? document.getElementById('volName').value : '').trim();
   const phone = (document.getElementById('volPhone') ? document.getElementById('volPhone').value : '').trim();
@@ -3796,6 +3980,8 @@ function submitVolunteer() {
     `*व्यवसाय:* ${profession || 'उपलब्ध नाही'}\n` +
     `*संदेश:* ${message || 'उपलब्ध नाही'}`;
 
+  saveToSheet('volunteer', { name, phone: cleanPhone, email, city, profession, message });
+
   const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
   const encodedText = encodeURIComponent(text);
 
@@ -3809,6 +3995,7 @@ function submitVolunteer() {
     }
   }
 }
+
 </script>
 
 

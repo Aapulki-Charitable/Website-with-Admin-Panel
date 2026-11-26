@@ -7,14 +7,33 @@ import CampaignForm from '../../../components/CampaignForm';
 
 export const dynamic = 'force-dynamic';
 
+// The Google Sheets that website form submissions are saved to (see README-GOOGLE-SHEETS.md).
+const SHEET_LINKS = [
+  {
+    title: 'रक्त सहाय्य अर्ज',
+    desc: 'वेबसाईटवरील रक्त सहाय्य अर्ज - अर्ज क्रमांक, अर्जदार, संपर्क, रक्तगट, युनिट, पत्ता, वय व अर्जाची PDF लिंक.',
+    icon: 'bloodtype',
+    color: '#D32F2F',
+    url: 'https://docs.google.com/spreadsheets/d/13Y-DLfHQ_l5ejYGxykO7C1i1btqZVch69PkLyvu-7lE/edit',
+  },
+  {
+    title: 'स्वयंसेवक नोंदणी',
+    desc: 'वेबसाईटवरील स्वयंसेवक नोंदणी - नाव, मोबाईल, ईमेल, शहर, व्यवसाय व संदेश.',
+    icon: 'volunteer_activism',
+    color: '#2E7D32',
+    url: 'https://docs.google.com/spreadsheets/d/1cdW4emZ8Ak3YkXGHgSVUxZ1Oh4o5aNkQWPDvQlHYxAM/edit',
+  },
+];
+
 const TABS = {
   content: { label: 'साईट प्रतिमा व मजकूर', icon: 'image' },
   campaigns: { label: 'मोहीम', icon: 'campaign' },
-  shikshan: { label: 'शिक्षण', icon: 'menu_book' },
-  arogya: { label: 'आरोग्य', icon: 'local_hospital' },
-  samaj: { label: 'समाज कल्याण', icon: 'handshake' },
+  shikshan: { label: 'शैक्षणिक', icon: 'menu_book' },
+  arogya: { label: 'वैद्यकीय', icon: 'local_hospital' },
+  samaj: { label: 'सामाजिक', icon: 'handshake' },
   achievements: { label: 'यश व मान्यता', icon: 'military_tech' },
   video: { label: 'व्हिडिओ', icon: 'movie' },
+  sheets: { label: 'अर्ज व नोंदणी', icon: 'table_view' },
   account: { label: 'खाते सेटिंग्ज', icon: 'settings' },
 };
 
@@ -628,6 +647,40 @@ export default async function DashboardPage({ searchParams }) {
                 )}
               </div>
             </>
+          )}
+
+          {activeTab === 'sheets' && (
+            <div style={{ background: '#fff', borderRadius: 14, padding: '22px 24px', boxShadow: '0 2px 14px rgba(0,0,0,0.06)' }}>
+              <h2 style={{ margin: '0 0 4px', fontSize: 17 }}>अर्ज व नोंदणी (Google Sheets)</h2>
+              <p style={{ fontSize: 12.5, color: '#555', marginBottom: 18 }}>
+                वेबसाईटवरून आलेले अर्ज व नोंदणी आपोआप या Google Sheets मध्ये जतन होतात. उघडण्यासाठी त्या Google खात्याने लॉग इन असणे किंवा Sheet आपल्याशी शेअर केलेली असणे आवश्यक आहे.
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 16 }}>
+                {SHEET_LINKS.map((s) => (
+                  <div key={s.url} className="item-card" style={{ padding: '18px 18px 20px', gap: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span className="material-symbols-outlined" style={{ fontSize: 26, color: s.color }}>
+                        {s.icon}
+                      </span>
+                      <strong style={{ fontSize: 15 }}>{s.title}</strong>
+                    </div>
+                    <p style={{ fontSize: 12.5, color: '#555', margin: 0, flex: 1 }}>{s.desc}</p>
+                    <a
+                      className="btn btn-primary"
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, alignSelf: 'flex-start' }}
+                    >
+                      <span className="material-symbols-outlined" style={{ fontSize: 18 }}>
+                        open_in_new
+                      </span>
+                      Google Sheet उघडा
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {activeTab === 'account' && (

@@ -3025,6 +3025,49 @@ footer {
   font-family: 'Noto Serif Devanagari', serif;
 }
 
+
+/* Impact section: photo background with the same dark overlay as the hero, all-white text */
+.impact-section {
+  /* Section is exactly the image's shape (1842x908), so the whole photo shows edge to edge */
+  aspect-ratio: 1842 / 908;
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('assets/impact-bg.jpg') center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+.impact-section .section-inner { width: 100%; }
+.impact-section .impact-card,
+.impact-section .impact-card:hover {
+  background: none;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  padding: 12px 10px;
+}
+.impact-section .impact-num,
+.impact-section .impact-label,
+.impact-section .section-title,
+.impact-section .section-sub { text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
+/* On narrow screens the stats are taller than the photo would be, so let the photo cover instead */
+@media (max-width: 900px) {
+  .impact-section { aspect-ratio: auto; background-size: cover; padding: 50px 16px; }
+}
+.impact-section::before, .impact-section::after { display: none; }
+.impact-section .section-header { position: relative; z-index: 1; }
+.impact-section .section-label { background: rgba(255,255,255,0.15) !important; color: #fff !important; }
+.impact-section .section-title,
+.impact-section .section-sub,
+.impact-section .impact-num,
+.impact-section .impact-label,
+.impact-section .impact-icon .material-symbols-outlined { color: #fff !important; opacity: 1; }
+/* Sticky reveal: the impact section stays put while the sections after it scroll
+   up over it. Its 'top' is set by script so a section taller than the screen
+   pins with its bottom edge at the bottom of the screen. */
+.impact-section { position: sticky; top: 0; z-index: 0; }
+#impact ~ section, #impact ~ footer { position: relative; z-index: 1; }
+#achievements { background: var(--white); box-shadow: 0 -12px 30px rgba(0,0,0,0.18); }
 </style>
 </head>
 <body class="{{HAS_MARQUEE_CLASS}}">
@@ -4390,5 +4433,19 @@ document.addEventListener('keydown', (e) => {
 })();
 </script>
 
+<script>
+// Sticky reveal for the impact section: pin it so its bottom edge sits at the
+// bottom of the screen (or its top at the top, if it fits on screen).
+(function () {
+  var el = document.getElementById('impact');
+  if (!el) return;
+  function setTop() {
+    el.style.top = Math.min(0, window.innerHeight - el.offsetHeight) + 'px';
+  }
+  setTop();
+  window.addEventListener('resize', setTop);
+  window.addEventListener('load', setTop);
+})();
+</script>
 </body>
 </html>

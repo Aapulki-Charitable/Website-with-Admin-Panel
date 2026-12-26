@@ -561,6 +561,17 @@ html:not([lang|="mr"]) .aap-en { display: inline; }
   z-index: 1;
 }
 
+.hero-slides { position: absolute; inset: 0; z-index: 0; }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.active { opacity: 1; }
+
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -3148,8 +3159,23 @@ footer {
 
 <!-- HERO -->
 <section class="hero" id="home" style="background-image: url('{{HERO_BG_IMAGE}}');">
- 
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('assets/hero-1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/hero-2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/hero-3.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/hero-4.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/hero-5.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/hero-6.jpg')"></div>
+  </div>
   <div class="hero-overlay"></div>
+  <div class="hero-slide-dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+    <span class="dot" onclick="goToSlide(3)"></span>
+    <span class="dot" onclick="goToSlide(4)"></span>
+    <span class="dot" onclick="goToSlide(5)"></span>
+  </div>
   <div class="hero-content">
 <div class="hero-eyebrow"><span class="material-symbols-outlined" style="font-size:16px;vertical-align:middle;margin-right:4px;">trophy</span> राज्यस्तरीय सह्याद्री रत्न पुरस्कार २०२५ विजेता</div>    <h1 class="hero-title"><span class="hero-line">माणुसकी जपणारी</span> <span class="hero-brand">आपुलकी</span></h1>
     <p class="hero-sub">शिक्षण, आरोग्य, रक्तदान, आपत्ती मदत आणि समाजकल्याणाच्या माध्यमातून समाजासाठी कार्यरत संस्था. डोंबिवलीपासून महाराष्ट्रभर पसरलेले आपुलकीचे जाळे.</p>
